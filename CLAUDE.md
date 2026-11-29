@@ -10,3 +10,15 @@ Fact checking runs on the side. The review page is a private Artifact (https://c
 live in its database. At the start of each step read them (ArtifactData list, collection "decisions") and apply them with
 tools/apply_factcheck.py. After adding or changing any fact in kit/facts.yaml, run tools/build_factcheck_page.py and republish the
 same file (build/factcheck.html) to the same URL; the page marks new claims, and saved decisions survive republishing.
+
+## Strands Board
+
+Jack tracks this project on his Strands Board, an artifact page with a database (slug `def5d87c-6e40-4d53-b323-8095b232cca1`). This project is item `items/i13` (Mythology game, Unit 2).
+
+At the end of any session that finishes a task or moves this project forward, update the board right away, without asking:
+- Read the item with `db_get` and write with its current version (`db_write`, op `update`, `ifVersion`).
+- In `tasks` (ordered list of `{id, text, done}`), set finished tasks to `done: true` and add any new next steps at the end of the open tasks, each with a new unique `id`.
+- Add one short dated line to the start of `notes`, e.g. `2026-12-01: merged scraper fix`. Keep the existing notes.
+- Change nothing else. Then tell Jack in one line what changed.
+
+If the artifact database tools are not available in the session, say so in one line at the end instead.
